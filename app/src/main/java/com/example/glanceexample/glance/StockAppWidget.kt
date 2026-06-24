@@ -4,6 +4,7 @@ import androidx.glance.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -30,11 +31,20 @@ import java.util.Locale
 import androidx.glance.text.TextStyle
 //import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.text.FontWeight
 
 class StockAppWidget : GlanceAppWidget() {
 
     private var job: Job? = null
+
+    companion object{
+        private val smallMode = DpSize(100.dp, 80.dp)
+        private val mediumMode = DpSize(120.dp, 120.dp)
+    }
+    override val sizeMode:SizeMode = SizeMode.Responsive(
+        setOf(smallMode, mediumMode)
+    )
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
 
